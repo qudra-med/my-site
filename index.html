@@ -1,0 +1,1023 @@
+ <!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>قطة ماما الشطور</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background-color: #eaf4ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #243b53;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background-color: white;
+            width: 90%;
+            max-width: 650px;
+            padding: 50px 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 70, 130, 0.12);
+        }
+
+        h1 {
+            color: #1769aa;
+            font-size: 42px;
+            margin-bottom: 35px;
+        }
+
+        .message {
+            font-size: 21px;
+            line-height: 1.8;
+            color: #40566d;
+            margin-bottom: 35px;
+        }
+
+        .love {
+            color: #1769aa;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #1769aa;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 19px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #0d568f;
+            transform: scale(1.03);
+        }
+
+        .question {
+            font-size: 34px;
+            color: #1769aa;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .wrong {
+            background-color: #eaf4ff;
+            color: #1769aa;
+            border: 2px solid #1769aa;
+        }
+
+        .wrong:hover {
+            background-color: #eaf4ff;
+        }
+
+        .correct {
+            background-color: #1769aa;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .result {
+            font-size: 32px;
+            color: #1769aa;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+
+        .next {
+            margin-top: 25px;
+        }
+
+        /* الصفحة الأخيرة */
+
+        .final-title {
+            font-size: 34px;
+            color: #1769aa;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .final-text {
+            font-size: 21px;
+            color: #40566d;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .music-button {
+            background-color: #1769aa;
+            color: white;
+            padding: 17px 30px;
+            border-radius: 35px;
+            font-size: 19px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .music-button.playing {
+            background-color: #0d568f;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* نخفي مشغل الصوت تماما */
+
+        #music {
+            display: none;
+        }
+
+        /* زر لسه مخلصناش */
+
+        .continue-button {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            background-color: #1769aa;
+        }
+
+        /* صفحة الفيديو */
+
+        .video-title {
+            font-size: 32px;
+            color: #1769aa;
+            font-weight: bold;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .video-box {
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .video-box video {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 20px;
+            display: block;
+            background-color: black;
+        }
+
+        .kiss-message {
+            font-size: 28px;
+            color: #1769aa;
+            font-weight: bold;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .question {
+                font-size: 27px;
+            }
+
+            .result {
+                font-size: 27px;
+            }
+
+            .final-title {
+                font-size: 28px;
+            }
+
+            .video-title {
+                font-size: 26px;
+            }
+
+            .kiss-message {
+                font-size: 24px;
+            }
+
+            button {
+                font-size: 17px;
+                padding: 14px 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================== -->
+    <!-- الافتتاحية -->
+    <!-- ============================== -->
+
+    <div class="page" id="intro">
+
+        <div class="card">
+
+            <h1>قطة ماما الشطور</h1>
+
+            <div class="message">
+
+                <p>
+                    دي حاجة صغنونه عملتهالك عشان إنت شطور
+                </p>
+
+                <p>
+                    أو بصراحة عشان
+                    <span class="love">بحبك</span>
+                    <br>
+                    سواء شطور أو لا كدا كدا هفضل أشوفك قطتي
+                </p>
+
+            </div>
+
+            <button onclick="showAgreement()">
+                ادخل برجلك اليمين يا وزتي
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- صفحة الموافقة -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="agreement">
+
+        <div class="card">
+
+            <div class="question">
+                قبل أي حاجه عايزاك تجاوب على سؤالين
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    class="wrong"
+                    onclick="showWarning()">
+
+                    مش موافق
+
+                </button>
+
+                <button
+                    class="correct"
+                    onclick="showLovePage()">
+
+                    سؤالين تلاته اربعه يا نور عيني😚
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- رسالة عدم الموافقة -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="warning">
+
+        <div class="card">
+
+            <div class="result">
+                وافق يا ابن المرا😡
+            </div>
+
+            <button
+                class="next"
+                onclick="backToAgreement()">
+
+                ارجع ياض
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- صفحة بموت فيك -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="lovePage">
+
+        <div class="card">
+
+            <div class="result">
+                بموت فيك يا قطتي🫂
+            </div>
+
+            <button
+                class="next"
+                onclick="startQuestions()">
+
+                يلا بينا 💗
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- السؤال الأول -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="question1">
+
+        <div class="card">
+
+            <div class="question">
+                أنا ماما ولا مش ماما 🤨؟
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    class="wrong"
+                    id="wrong1">
+
+                    مش ماما
+
+                </button>
+
+                <button
+                    class="correct"
+                    onclick="answer1()">
+
+                    ماما وأنا قطتها 😔
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- رسالة السؤال الأول -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="message1">
+
+        <div class="card">
+
+            <div class="result">
+                حبيب ماما والله 😋
+            </div>
+
+            <button
+                class="next"
+                onclick="showQuestion2()">
+
+                اللي بعده يا وزتي
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- السؤال الثاني -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="question2">
+
+        <div class="card">
+
+            <div class="question">
+                أنا ولا بوفون 🤨؟
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    class="correct"
+                    onclick="answer2()">
+
+                    انتي يا قلب بابا 🫡
+
+                </button>
+
+                <button
+                    class="wrong"
+                    id="wrong2">
+
+                    بوفون
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- رسالة السؤال الثاني -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="message2">
+
+        <div class="card">
+
+            <div class="result">
+                نور عيني واللللله 😭💗
+            </div>
+
+            <button
+                class="next"
+                onclick="showFinishedPage()">
+
+                احم احم
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- خلصنا الأسئلة -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="finishedPage">
+
+        <div class="card">
+
+            <div class="result">
+                كدا خلصنا الاسئلة تعبتك معايا يا قطتي 😭
+            </div>
+
+            <button
+                class="next"
+                onclick="showFinalPage()">
+
+                واخيراا
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- صفحة الأغنية -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="finalPage">
+
+        <div class="card">
+
+            <div class="final-title">
+               نور عيني واشطر شطور في الدنيا بحبك اوي اوي بجد والله وفعلا مش بشوفك غير ان انت ابني وقطتي واني عايزه ادلعك ومخليش نفسك في حاجه واشوفك دايما مبسوط يا حبيبي
+ 
+دي حاجة صغنونه عشان عيزاك تاكل الكتب انهارده وعيزاك في حوار المعادله دا تكمل فيه وانت عارف انك هتوصل يا حبيبي عشان انت طول عمرك شطور ومفيش اطيب ولا احلى منك وربنا ان شاء الله هيكرمك عشان انت تستاهل كل خير يا عيوني 
+والله فعلا بحس الكلام مش مكفي ف أي فرصه بتجيلي اني اكتبلك مسدج واعبرلك فيها عن قد ايه بحبك بعمل كدا ربنا يخليك ليا طول العمر يا حبيبي واشوفك بتكبر وبتنجح قدامي يارب و افضل علطول معاك وفرحانه وفخوره انك قدرت توصل زي ما انا كنت مصدقه انك هتقدر تعمل كدا 
+
+وبالنسبة للاغنيه على الرغم من انها كرينجيه فشخ بس انا كنت بحبها وانا صغيره موت وبحس دايما انها حنينه اوي وان المشاعر اللي فيها نفسي اعيشها وان دايما بشوف ان الحب اننا نكبر مع بعض واكون معاك في الحلو والوحش
+
+يعني لو مثلا انا قابلت حد جاهز مجرد انا جيت متأخره اوي في حياته محضرتوش وهو بيحاول وهو تعبان وهو بينجح ومحضرتش معاه كل المشاعر اللي هو حس بيها دي على عكس اللي انا بحسه معاك دلوقتي وشعوري الدائم بأني بتمنى نجاحك اكتر من اي حاجه اكتر من نجاحي شخصيا فحرفيا معتقدش ان كان ممكن احس المشاعر دي مع حد غيرك وخلاص عمري ما هرضى بحد غيرك يا محمود عشان مش هلاقي زيك يا حبيبي في حياتي كلها 💗  
+            </div>
+
+            <div class="final-text">
+            بحبك يا نور عيني 💗😭
+            </div>
+
+
+            <!-- الأغنية -->
+
+            <audio
+                id="music"
+                loop>
+
+                <source
+                    src="song.mp3"
+                    type="audio/mpeg">
+
+            </audio>
+
+
+            <!-- زر تشغيل الأغنية -->
+
+            <button
+                class="music-button"
+                id="musicButton"
+                onclick="toggleMusic()">
+
+                🎵 شغّل الأغنية
+
+            </button>
+
+
+            <!-- الزر الجديد -->
+
+            <button
+                class="continue-button"
+                onclick="showVideoPage()">
+
+                لسه مخلصناش ياباااا 🤨
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- صفحة الفيديو -->
+    <!-- ============================== -->
+
+    <div class="page hidden" id="videoPage">
+
+        <div class="card">
+
+            <div class="video-title">
+
+               رزمن كدا يابا
+
+            </div>
+
+
+            <div class="video-box">
+
+                <video
+                    id="myVideo"
+                    controls
+                    playsinline>
+
+                    <source
+                        src="video.mp4"
+                        type="video/mp4">
+
+                    المتصفح لا يدعم تشغيل الفيديو.
+
+                </video>
+
+            </div>
+
+
+            <div class="kiss-message">
+
+                خابت والله مفكر هتمشي من غير البوسه بتاعتك ولا ايه 🤨🤨🤨
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* ==============================
+           الانتقال من البداية
+        ============================== */
+
+        function showAgreement() {
+
+            document
+                .getElementById("intro")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("agreement")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           عدم الموافقة
+        ============================== */
+
+        function showWarning() {
+
+            document
+                .getElementById("agreement")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("warning")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           الرجوع
+        ============================== */
+
+        function backToAgreement() {
+
+            document
+                .getElementById("warning")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("agreement")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           صفحة بموت فيك
+        ============================== */
+
+        function showLovePage() {
+
+            document
+                .getElementById("agreement")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("lovePage")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           بداية الأسئلة
+        ============================== */
+
+        function startQuestions() {
+
+            document
+                .getElementById("lovePage")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("question1")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           تحريك الزر الغلط
+        ============================== */
+
+        function moveButton(button) {
+
+            const maxX =
+                window.innerWidth -
+                button.offsetWidth -
+                30;
+
+            const maxY =
+                window.innerHeight -
+                button.offsetHeight -
+                30;
+
+            const x =
+                Math.random() * Math.max(maxX, 30);
+
+            const y =
+                Math.random() * Math.max(maxY, 30);
+
+            button.style.position = "fixed";
+
+            button.style.left = x + "px";
+
+            button.style.top = y + "px";
+
+            button.style.zIndex = "9999";
+
+        }
+
+
+
+        /* ==============================
+           زر مش ماما
+        ============================== */
+
+        const wrong1 =
+            document.getElementById("wrong1");
+
+
+        wrong1.addEventListener(
+            "mouseenter",
+            function() {
+
+                moveButton(wrong1);
+
+            }
+        );
+
+
+        wrong1.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveButton(wrong1);
+
+            }
+        );
+
+
+
+        /* ==============================
+           الإجابة الأولى
+        ============================== */
+
+        function answer1() {
+
+            document
+                .getElementById("question1")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("message1")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           السؤال الثاني
+        ============================== */
+
+        function showQuestion2() {
+
+            document
+                .getElementById("message1")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("question2")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           زر بوفون
+        ============================== */
+
+        const wrong2 =
+            document.getElementById("wrong2");
+
+
+        wrong2.addEventListener(
+            "mouseenter",
+            function() {
+
+                moveButton(wrong2);
+
+            }
+        );
+
+
+        wrong2.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveButton(wrong2);
+
+            }
+        );
+
+
+
+        /* ==============================
+           الإجابة الثانية
+        ============================== */
+
+        function answer2() {
+
+            document
+                .getElementById("question2")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("message2")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           نهاية الأسئلة
+        ============================== */
+
+        function showFinishedPage() {
+
+            document
+                .getElementById("message2")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("finishedPage")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           الصفحة الأخيرة
+        ============================== */
+
+        function showFinalPage() {
+
+            document
+                .getElementById("finishedPage")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("finalPage")
+                .classList
+                .remove("hidden");
+
+        }
+
+
+
+        /* ==============================
+           تشغيل وإيقاف الأغنية
+        ============================== */
+
+        const music =
+            document.getElementById("music");
+
+        const musicButton =
+            document.getElementById("musicButton");
+
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                musicButton.innerHTML =
+                    "⏸️ وقّف الأغنية";
+
+                musicButton.classList.add("playing");
+
+            } else {
+
+                music.pause();
+
+                musicButton.innerHTML =
+                    "🎵 شغّل الأغنية";
+
+                musicButton.classList.remove("playing");
+
+            }
+
+        }
+
+
+
+        /* ==============================
+           الانتقال للفيديو
+        ============================== */
+
+        function showVideoPage() {
+
+            /*
+             * نوقف الأغنية قبل فتح الفيديو
+             */
+
+            music.pause();
+
+            musicButton.innerHTML =
+                "🎵 شغّل الأغنية";
+
+            musicButton.classList.remove("playing");
+
+
+            /*
+             * نخفي صفحة الأغنية
+             */
+
+            document
+                .getElementById("finalPage")
+                .classList
+                .add("hidden");
+
+
+            /*
+             * نظهر صفحة الفيديو
+             */
+
+            document
+                .getElementById("videoPage")
+                .classList
+                .remove("hidden");
+
+
+            /*
+             * الفيديو يبدأ من البداية
+             */
+
+            const video =
+                document.getElementById("myVideo");
+
+            video.currentTime = 0;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
